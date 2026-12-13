@@ -2,7 +2,7 @@ import type { Project } from "./projects";
 
 /** Side projects — libraries, tools, and templates rather than shipped products.
  *  These tiles link straight out to GitHub / the website (no "Learn more"). */
-export const codeProjects: Project[] = [
+const projects: (Project & { hidden?: boolean })[] = [
   {
     title: "NativeCtx UI",
     subtitle: "A React Native UI library optimized for LLMs.",
@@ -19,6 +19,7 @@ export const codeProjects: Project[] = [
   },
   {
     title: "App Store Asset Template",
+    hidden: true,
     subtitle:
       "A Figma template for Apple App Store and Google Play Store listings.",
     description:
@@ -32,3 +33,5 @@ export const codeProjects: Project[] = [
     figma: "https://www.figma.com/community/file/1667308262485557026",
   },
 ];
+
+export const codeProjects: Project[] = projects.filter((project) => !project.hidden);
