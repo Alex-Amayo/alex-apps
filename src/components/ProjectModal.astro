@@ -81,6 +81,7 @@ const hasLinks = Boolean(appStore || playStore || web || github || figma);
         {paragraphs.map((p) => <p>{p}</p>)}
       </div>
 
+      <slot />
       {hasLinks && (
         <ProjectLinks
           title={title}

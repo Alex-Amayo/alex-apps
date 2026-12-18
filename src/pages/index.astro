@@ -1,108 +1,94 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProjectGrid from "../components/ProjectGrid.astro";
+import AuxDjSidekickSetup from "../components/AuxDjSidekickSetup.astro";
+import DeviceFrame from "../components/DeviceFrame.astro";
+import ProjectModal from "../components/ProjectModal.astro";
+import ScreenshotGallery from "../components/ScreenshotGallery.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
 import ShortsCarousel from "../components/ShortsCarousel.astro";
 import { projects } from "../data/projects";
+import { highlights } from "../data/highlights";
 import { codeProjects } from "../data/codeProjects";
 import { shorts } from "../data/shorts";
 
-const myApps = projects.filter((p) => p.owned);
-const workedOn = projects.filter((p) => !p.owned);
+const professional = projects.filter(p => !p.owned);
+const email = "mailto:alexjamayo@gmail.com";
 ---
+<BaseLayout title="Home" description="Alex Amayo — Mobile developer working with React Native, Swift and TypeScript.">
+  <section class="bg-black px-5 pt-24 pb-14 text-center text-white">
+    <div class="mx-auto mb-5 size-28 rounded-[22%] bg-linear-to-br from-blue-400 via-fuchsia-400 to-orange-400 p-0.5 sm:size-32">
+      <img src="/headshot.png" alt="Alex Amayo" class="size-full rounded-[21%] object-cover object-top"/>
+    </div>
+    <h1 class="text-5xl font-semibold tracking-tight sm:text-7xl">Hi, I’m Alex.</h1>
+    <p class="mt-3 text-xl tracking-tight text-balance sm:text-3xl">I build apps for iOS, Android and the web.</p>
+    <p class="stack">React Native · Swift · TypeScript</p>
+    <div class="actions">
+      <a href="#work">View work</a>
+      <a href={email}>Get in touch</a>
+    </div>
+  </section>
 
-<BaseLayout title="Home" description="Alex J Amayo — I build mobile apps with React Native.">
-
-  <!-- Tiled layout: each section is a full-bleed #F5F5F6 band separated by
-       white gutters (gap-gutter); content is capped to max-w-6xl inside so it
-       never hugs the viewport edge — Apple homepage style. -->
-  <div class="flex flex-col gap-gutter">
-
-    <!-- Hero — dark tile -->
-    <section class="bg-black py-24">
-      <div class="mx-auto flex max-w-6xl flex-col items-center px-gutter text-center">
-
-        <!-- Avatar — app icon (squircle) with a single static gradient ring -->
-        <div
-          class="animate-fade-scale mb-8 h-40 w-40 rounded-[22%] p-[2.5px] sm:h-48 sm:w-48"
-          style="background:linear-gradient(135deg,#60a5fa,#a78bfa,#e879f9,#fb7185,#fb923c)"
-        >
-          <img
-            src="/headshot.png"
-            alt="Alex Amayo"
-            class="h-full w-full rounded-[21%] object-cover object-top"
-          />
-        </div>
-
-        <!-- Name — fades up after avatar -->
-        <h1 class="animate-fade-up mb-3 text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl
-                   [animation-delay:200ms]">
-          Hi, I'm Alex
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="animate-fade-up mb-6 text-xl font-medium tracking-tight text-zinc-200 sm:text-2xl lg:text-3xl
-                  [animation-delay:350ms]">
-          I build apps for iOS, Android and the web.
-        </p>
-
-        <!-- Tagline -->
-        <p class="animate-fade-up mb-10 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg lg:text-xl
-                  [animation-delay:500ms]">
-          I take time to deeply understand every part of your product, identify
-          what customers care about, and work with AI to architect solutions
-          that scale.
-        </p>
-
-        <!-- CTAs -->
-        <div class="animate-fade-up flex flex-wrap items-center justify-center gap-4
-                    [animation-delay:650ms]">
-          <a
-            href="mailto:alexjamayo@gmail.com"
-            class="rounded-full bg-sky-500 px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-600"
-          >
-            Get In Touch
+  <div id="work" class="scroll-mt-11">
+    {highlights.map(({ slug, title, pitch, summary, stack, project, gallery }) => (
+      <section id={slug} class:list={["feature", slug]}>
+        <h2>{title}</h2>
+        <p class="mt-2 text-2xl tracking-tight sm:text-3xl">{pitch}</p>
+        <p class="mx-auto mt-4 max-w-lg text-balance opacity-85 sm:text-lg">{summary}</p>
+        <p class="stack">{stack}</p>
+        <div class="actions">
+          <a href={`/work/${slug}/`} aria-label={`Learn more about ${title}`}>Learn more</a>
+          <a href={project.appStore ?? project.web} data-ph-project={title} data-ph-link={project.appStore ? "app_store" : "web"}>
+            {project.appStore ? "App Store ↗" : "View app"}
           </a>
         </div>
-
-      </div>
-    </section>
-
-    <!-- My apps — its own band -->
-    {myApps.length > 0 && (
-      <section class="bg-[#F5F5F6] py-14">
-        <div class="mx-auto mb-10 max-w-6xl px-gutter">
-          <h2 class="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
-            My Apps.
-          </h2>
+        {slug === "aux-dj" ? (
+          <div class="decks"><AuxDjSidekickSetup /></div>
+        ) : (
+        <div class="phones">
+          {[gallery.shots[1], gallery.shots[0], gallery.shots[2]].map(shot => (
+            <div class="phone"><DeviceFrame frame={gallery.frame} src={shot.src} alt={shot.label}/></div>
+          ))}
         </div>
-        <ProjectGrid projects={myApps} columns={1} inlineLinks />
+        )}
       </section>
-    )}
+    ))}
+  </div>
 
-    <!-- Previous work — its own band -->
-    {workedOn.length > 0 && (
-      <section class="bg-[#F5F5F6] py-14">
-        <div class="mx-auto mb-10 max-w-6xl px-gutter">
-          <h2 class="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
-            Apps I've worked on.
-          </h2>
-        </div>
-        <ProjectGrid projects={workedOn} columns={1} />
-      </section>
-    )}
-
-    <!-- Code projects — links straight out to GitHub / the site, no modal -->
-    {codeProjects.length > 0 && (
-      <section class="bg-[#F5F5F6] py-14">
-        <div class="mx-auto mb-10 max-w-6xl px-gutter">
-          <h2 class="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
-            Projects.
-          </h2>
-        </div>
-        <ProjectGrid projects={codeProjects} inlineLinks />
-      </section>
-    )}
-
+  <section class="wrap">
+    <h2>Professional work.</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {professional.map(p => (
+        <article class="overflow-hidden rounded-3xl bg-zinc-50 px-5 pt-10 text-center">
+          <h3 class="text-4xl font-semibold tracking-tight">{p.title}</h3>
+          <p class="mt-2 font-medium text-zinc-600">Mobile Engineer</p>
+          <p class="mx-auto mt-3 max-w-xs text-balance">{p.title === "Citrine" ? "I helped launch the iOS app and built its analytics layer." : "I helped bring Total Card’s web platform to iOS and Android."}</p>
+          <button class="pill my-6" data-modal-open={p.title} data-ph-project={p.title} aria-label={`Learn more about ${p.title}`}>Learn more</button>
+          <div class="flex h-64 justify-center">
+            {p.screenshotSets && <DeviceFrame class="w-52 self-start" frame="ios-phone" src={p.screenshotSets[0].shots[1].src} alt="Citrine home screen"/>}
+            {p.image && <img src={p.image} alt={p.title} loading="lazy" class="object-contain"/>}
+          </div>
+          <ProjectModal {...p} id={p.title} longDescription={p.longDescription ?? p.description}>
+            {p.screenshotSets?.map(set => <ScreenshotGallery class="mt-6 w-full" title={p.title} frame={set.frame} screenshots={set.shots}/>)}
+          </ProjectModal>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="bg-zinc-50">
+    <div class="wrap">
+      <h2>Developer tools.</h2>
+      {codeProjects.map(p => (
+        <article class="mt-8 flex flex-wrap items-center gap-5">
+          <div class="flex size-14 items-center justify-center rounded-2xl bg-black font-mono text-xl text-white" aria-hidden="true">&lt;/&gt;</div>
+          <div class="min-w-48 flex-1">
+            <h3 class="text-xl font-semibold">{p.title}</h3>
+            <p class="text-zinc-600">{p.subtitle}</p>
+          </div>
+          <ProjectLinks {...p}/>
+        </article>
+      ))}
+    </div>
+  </section>
     <!-- Videos — gated behind the `videos-section` PostHog feature flag.
          Hidden by default; revealed only when the flag is enabled. -->
     <section id="videos-section" class="hidden bg-[#F5F5F6] py-20">
@@ -121,22 +107,32 @@ const workedOn = projects.filter((p) => !p.owned);
         }
       });
     </script>
-
-    <!-- CTA banner — light tile -->
-    <section class="bg-[#F5F5F6] py-24">
-      <div class="mx-auto max-w-2xl px-gutter text-center">
-        <h2 class="mb-8 text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
-          Get in touch.
-        </h2>
-        <a
-          href="mailto:alexjamayo@gmail.com"
-          class="rounded-full bg-sky-500 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-600"
-        >
-          Get In Touch
-        </a>
-      </div>
-    </section>
-
-  </div>
-
+  <section class="wrap text-center">
+    <h2>Let’s build something.</h2>
+    <a class="pill mt-6" href={email}>Get in touch</a>
+  </section>
 </BaseLayout>
+
+<style>
+  .wrap { max-width: 72rem; margin: auto; padding: clamp(3rem,6vw,5rem) 1.5rem; }
+  h2 { font-size: clamp(2rem,4vw,3rem); letter-spacing: -.04em; line-height: 1.08; font-weight: 600; }
+  .feature { padding: 4rem 1.25rem 0; text-align: center; overflow: hidden; scroll-margin-top: 44px; }
+  .feature h2 { font-size: clamp(2.6rem,5vw,4rem); }
+  .aux-dj { background: radial-gradient(ellipse at bottom,#133939,transparent 57%),#111113; color: white; }
+  .key-lens { background: #f5f5f7; }
+  .stack { margin-top: 1rem; font-size: clamp(.85rem,2vw,1rem); opacity: .73; word-spacing: .1em; }
+  .actions { display: flex; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
+  .pill, .actions a { display: inline-block; cursor: pointer; background: #0071e3; border: 1px solid transparent; color: white; padding: .68rem 1.25rem; border-radius: 2rem; font-size: .95rem; }
+  .actions a + a { color: #51adff; background: transparent; border-color: currentColor; }
+  .key-lens .actions a + a { color: #0066cc; }
+  .pill:hover, .actions a:hover { background: #0065cc; color: white; border-color: transparent; }
+  .phones { display: flex; justify-content: center; max-width: 620px; margin: 3rem auto 0; }
+  .phone { width: 45%; flex: none; filter: drop-shadow(0 14px 18px #0003); }
+  .decks { width: min(124vw, 1040px); margin: 1rem 50% 3rem; transform: translateX(-50%); }
+  .decks :global(figcaption) { display: none; }
+  .decks :global(.setup-phone img:last-child) { rotate: 180deg; }
+  .key-lens .phone:first-child { transform: translate(25%,12%) rotate(-9deg); }
+  .key-lens .phone:nth-child(2) { z-index: 1; }
+  .key-lens .phone:last-child { transform: translate(-25%,12%) rotate(9deg); }
+  @media(max-width: 370px) { .actions a { padding-inline: .85rem; } }
+</style>
