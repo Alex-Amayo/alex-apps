@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+        env:
+          AUX_DJ_SIGNUP_URL: ${{ vars.AUX_DJ_SIGNUP_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

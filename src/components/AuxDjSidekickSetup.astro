@@ -1,0 +1,70 @@
+---
+import DeviceFrame from "./DeviceFrame.astro";
+
+const decks = [
+  { name: "left", src: "/projects/aux-dj/deck-a.webp", portX: 216 },
+  { name: "right", src: "/projects/aux-dj/deck-b.webp", portX: 744 },
+];
+---
+
+<figure class="w-full text-center">
+  <div class="setup-diagram">
+    <svg viewBox="0 0 960 510" class="absolute inset-0 h-full w-full" aria-hidden="true" fill="none" stroke="#eb4f24" stroke-width="4" stroke-linecap="round">
+      <path d="M216 82V62q0-10 10-10h224q10 0 10 10v44" />
+      <path d="M744 82V62q0-10-10-10H484q-10 0-10 10v44" />
+      <path d="M460 104v-9m14 9v-9" stroke="#252525" stroke-width="7" />
+      {decks.map(({ portX }) => (
+        <g transform={`translate(${portX} 82)`} stroke-width="1.5">
+          <rect x="-4.5" y="-4" width="9" height="9" rx="2" fill="#252525" stroke="none" />
+          <rect x="-10" y="4" width="20" height="14" rx="4" fill="#f4f4f5" stroke="#52525b" />
+          <path d="M-5 8H5m-5 10v8" stroke="#71717a" stroke-width="2.5" />
+          <rect x="-6" y="24" width="12" height="9" rx="2" fill="#e4e4e7" stroke="#52525b" />
+        </g>
+      ))}
+    </svg>
+    {decks.map((deck) => (
+      <DeviceFrame frame="ios-phone" src={deck.src} alt={`Flipped iPhone on the ${deck.name} running Aux DJ Player.`} class="setup-phone" />
+    ))}
+    {/* Mixer illustration from the Teenage Engineering EP–136 guide. */}
+    <img class="setup-mixer" src="/projects/aux-dj/sidekick.svg" alt="Teenage Engineering K.O.–sidekick EP–136 stereo mixer." width="222" height="601" loading="lazy" />
+  </div>
+  <figcaption class="grid grid-cols-[1fr_auto_1fr] items-start text-xs font-medium text-neutral-700 sm:text-sm">
+    <span>Phone 1 · Input 1</span>
+    <span>K.O.–sidekick</span>
+    <span>Phone 2 · Input 2</span>
+  </figcaption>
+</figure>
+
+<style>
+  .setup-diagram {
+    position: relative;
+    aspect-ratio: 960 / 510;
+  }
+
+  .setup-diagram :global(.setup-phone) {
+    position: absolute;
+    top: 22%;
+    width: 19%;
+    translate: -50% 0;
+  }
+
+  .setup-diagram :global(.setup-phone:nth-of-type(1)) {
+    left: 22.5%;
+  }
+
+  .setup-diagram :global(.setup-phone:nth-of-type(2)) {
+    left: 77.5%;
+  }
+
+  .setup-diagram :global(.setup-phone img:first-child) {
+    rotate: 180deg;
+  }
+
+  .setup-mixer {
+    position: absolute;
+    top: 20%;
+    left: 42.5%;
+    width: 15%;
+    height: auto;
+  }
+</style>

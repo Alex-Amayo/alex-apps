@@ -38,6 +38,12 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Aux DJ signups
+
+Create an Aux DJ form in [Basin](https://docs.usebasin.com/creating-forms/form-backend/). Set the GitHub Actions repository variable `AUX_DJ_SIGNUP_URL` to the form's public submission URL (`https://usebasin.com/f/…`) before deploying. For a local preview, set the same variable in `.env.local` and run `npm run dev`.
+
+Signups appear under Submissions in Basin. The form stays hidden until a submission URL is configured.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

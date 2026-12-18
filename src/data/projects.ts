@@ -50,7 +50,31 @@ export interface Project {
   figma?: string;
 }
 
+export const auxDjCopy = [
+  "A professional club-style DJ Player in your pocket. Analyze BPM and key, trigger hot cues, create loops, and link two iPhones for a traditional DJ setup.",
+  "Link two iPhones connect an external mixer to build a traditional DJ setup.",
+  "Build your music library, prepare your tracks, and perform with familiar controls designed for professional DJs.",
+];
+
 export const projects: Project[] = [
+  {
+    title: "Aux DJ Player",
+    owned: true,
+    description: auxDjCopy.join("\n\n"),
+    screenshotSets: [
+      {
+        name: "iPhone",
+        frame: "ios-phone",
+        shots: [
+          { src: "/projects/aux-dj/standard.webp", label: "Standard" },
+          { src: "/projects/aux-dj/ep-136.webp", label: "EP-136" },
+        ],
+      },
+    ],
+    bg: "#FFFFFF",
+    tags: [],
+    web: "/aux-dj/",
+  },
   {
     title: "Key Lens",
     owned: true,

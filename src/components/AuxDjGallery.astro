@@ -1,0 +1,156 @@
+---
+import AuxDjSidekickSetup from "./AuxDjSidekickSetup.astro";
+import DeviceFrame from "./DeviceFrame.astro";
+
+const arrowClass =
+  "inline-flex h-11 w-11 items-center justify-center rounded-full text-neutral-950 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:opacity-25 disabled:hover:bg-transparent";
+const slides = [
+  { id: "player", label: "DJ player", alt: "Aux DJ Player with a jog wheel, waveform, and tempo fader." },
+  { id: "sidekick-setup", label: "Two iPhones and an external mixer" },
+  { id: "analysis", label: "Music analysis", alt: "Track analysis showing BPM, key, and beat grid results." },
+  { id: "hot-cues", label: "Hot cues", alt: "Hot cue pads A, B, and C below the track waveform." },
+  { id: "loops", label: "Loops", alt: "Loop controls with in and out points and selectable beat lengths." },
+];
+---
+
+<aux-dj-gallery class="gallery" role="group" aria-roledescription="carousel" aria-label="Aux DJ Player previews">
+  <div class="scroller no-scrollbar" tabindex="0" role="group" aria-label="Preview images">
+    {slides.map(({ id, label, alt }, index) => (
+      <div id={id} class="slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}: ${label}`}>
+        {alt ? (
+          <div class="phone">
+            <DeviceFrame frame="ios-phone" src={`/projects/aux-dj/${id}.webp`} alt={alt} />
+          </div>
+        ) : (
+          <div id="iphone-sync" class="mixer"><AuxDjSidekickSetup /></div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <button type="button" data-prev disabled aria-label="Previous image" class:list={["prev", arrowClass]}>
+    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+  </button>
+
+  <div class="thumbs flex justify-center gap-1 sm:gap-2">
+    {slides.map(({ id, label, alt }, index) => (
+      <button
+        type="button"
+        data-thumb
+        aria-current={index === 0 ? "true" : "false"}
+        aria-label={`Show ${label}`}
+        class="flex h-14 min-w-0 w-12 items-center justify-center gap-px rounded-lg border border-neutral-200 p-1 hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=true]:border-neutral-950 sm:h-20 sm:w-16 sm:p-1.5"
+      >
+        {alt ? (
+          <img src={`/projects/aux-dj/${id}.webp`} alt="" class="h-full w-full rounded-sm object-contain" />
+        ) : (
+          <>
+            <img src="/projects/aux-dj/deck-a.webp" alt="" class="w-1/3 rounded-sm" />
+            <img src="/projects/aux-dj/sidekick.svg" alt="" class="w-1/4" />
+            <img src="/projects/aux-dj/deck-b.webp" alt="" class="w-1/3 rounded-sm" />
+          </>
+        )}
+      </button>
+    ))}
+  </div>
+
+  <button type="button" data-next aria-label="Next image" class:list={["next", arrowClass]}>
+    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+  </button>
+</aux-dj-gallery>
+
+<style>
+  /* Small screens give the image the full width and put the arrows beside the
+     thumbnails; from sm up the arrows sit either side of the image. */
+  .gallery {
+    display: grid;
+    grid-template: "stage stage stage" auto "prev thumbs next" auto / auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem 0.5rem;
+  }
+
+  .scroller {
+    grid-area: stage;
+    display: flex;
+    min-width: 0;
+    height: min(100vw, 60svh);
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .scroller:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
+
+  .prev { grid-area: prev; }
+  .next { grid-area: next; }
+  .thumbs { grid-area: thumbs; min-width: 0; }
+
+  .slide {
+    container-type: size;
+    display: grid;
+    flex: 0 0 100%;
+    place-items: center;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+
+  /* Both previews fit whichever of the stage's width or height runs out first. */
+  .phone {
+    width: min(100cqw, 48cqh);
+  }
+
+  .mixer {
+    width: min(100cqw, calc((100cqh - 2rem) * 960 / 510));
+  }
+
+  @media (min-width: 40rem) {
+    .gallery {
+      grid-template: "prev stage next" auto ". thumbs ." auto / auto minmax(0, 1fr) auto;
+    }
+
+    .scroller {
+      height: min(38rem, 68svh);
+    }
+  }
+</style>
+
+<script>
+  class AuxDjGallery extends HTMLElement {
+    connectedCallback() {
+      const scroller = this.querySelector<HTMLElement>(".scroller")!;
+      const thumbs = Array.from(this.querySelectorAll<HTMLButtonElement>("[data-thumb]"));
+      const prev = this.querySelector<HTMLButtonElement>("[data-prev]")!;
+      const next = this.querySelector<HTMLButtonElement>("[data-next]")!;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      let current = 0;
+
+      const sync = () => {
+        if (!scroller.clientWidth) return;
+        current = Math.round(scroller.scrollLeft / scroller.clientWidth);
+        thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === current)));
+        prev.disabled = current === 0;
+        next.disabled = current === thumbs.length - 1;
+      };
+
+      const show = (index: number) =>
+        scroller.scrollTo({
+          left: index * scroller.clientWidth,
+          behavior: reducedMotion.matches ? "instant" : "smooth",
+        });
+
+      prev.addEventListener("click", () => show(current - 1));
+      next.addEventListener("click", () => show(current + 1));
+      thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
+      scroller.addEventListener("scroll", sync, { passive: true });
+      sync();
+    }
+  }
+
+  if (!customElements.get("aux-dj-gallery")) {
+    customElements.define("aux-dj-gallery", AuxDjGallery);
+  }
+</script>
