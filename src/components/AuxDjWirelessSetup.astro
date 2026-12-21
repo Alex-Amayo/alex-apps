@@ -1,0 +1,40 @@
+---
+import DeviceFrame from "./DeviceFrame.astro";
+---
+
+<figure class="wireless-decks" aria-label="Two decks sharing tempo and beat timing">
+  <DeviceFrame frame="ios-phone" src="/projects/aux-dj/deck-a.webp" alt="Solar Drift playing on the left deck" class="wireless-phone" />
+  <DeviceFrame frame="ios-phone" src="/projects/aux-dj/deck-b.webp" alt="Night Circuit playing on the right deck" class="wireless-phone" />
+  <figcaption>Apple peer-to-peer Wi-Fi / Ableton Link</figcaption>
+</figure>
+
+<style>
+  .wireless-decks {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 34% 34%;
+    justify-content: space-between;
+    padding: 0 8%;
+  }
+
+  .wireless-decks :global(.wireless-phone img:last-child) { rotate: 180deg; }
+
+  figcaption {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: clamp(.75rem, 4cqw, 1rem);
+    font-weight: 500;
+    color: #515154;
+  }
+
+  figcaption::before {
+    content: "";
+    display: block;
+    width: 66%;
+    height: 6cqw;
+    margin: 1cqw auto 2cqw;
+    border: 2px solid #0066cc;
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+  }
+</style>

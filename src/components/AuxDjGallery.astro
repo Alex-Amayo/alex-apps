@@ -1,12 +1,12 @@
 ---
-import AuxDjSidekickSetup from "./AuxDjSidekickSetup.astro";
+import AuxDjMixerSetup from "./AuxDjMixerSetup.astro";
 import DeviceFrame from "./DeviceFrame.astro";
 
 const arrowClass =
   "inline-flex h-11 w-11 items-center justify-center rounded-full text-neutral-950 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:opacity-25 disabled:hover:bg-transparent";
 const slides = [
   { id: "player", label: "DJ player", alt: "Aux DJ Player with a jog wheel, waveform, and tempo fader." },
-  { id: "sidekick-setup", label: "Two iPhones and an external mixer" },
+  { id: "mixer-setup", label: "Two devices with independent mixer inputs" },
   { id: "analysis", label: "Music analysis", alt: "Track analysis showing BPM, key, and beat grid results." },
   { id: "hot-cues", label: "Hot cues", alt: "Hot cue pads A, B, and C below the track waveform." },
   { id: "loops", label: "Loops", alt: "Loop controls with in and out points and selectable beat lengths." },
@@ -22,7 +22,7 @@ const slides = [
             <DeviceFrame frame="ios-phone" src={`/projects/aux-dj/${id}.webp`} alt={alt} />
           </div>
         ) : (
-          <div id="iphone-sync" class="mixer"><AuxDjSidekickSetup /></div>
+          <div id="iphone-sync" class="mixer"><AuxDjMixerSetup /></div>
         )}
       </div>
     ))}
@@ -46,7 +46,7 @@ const slides = [
         ) : (
           <>
             <img src="/projects/aux-dj/deck-a.webp" alt="" class="w-1/3 rounded-sm" />
-            <img src="/projects/aux-dj/sidekick.svg" alt="" class="w-1/4" />
+            <img src="/projects/aux-dj/mixer.svg" alt="" class="w-1/4" />
             <img src="/projects/aux-dj/deck-b.webp" alt="" class="w-1/3 rounded-sm" />
           </>
         )}
@@ -104,7 +104,7 @@ const slides = [
   }
 
   .mixer {
-    width: min(100cqw, calc((100cqh - 2rem) * 960 / 510));
+    width: min(100cqw, calc((100cqh - 2rem) * 960 / 560));
   }
 
   @media (min-width: 40rem) {

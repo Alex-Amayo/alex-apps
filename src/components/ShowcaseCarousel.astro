@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  labels: [string, string];
+}
+const { title, labels } = Astro.props;
+---
+
+<showcase-carousel class="block" role="group" aria-roledescription="carousel" aria-label={`${title} setups`}>
+  <div class="stage no-scrollbar" tabindex="0" aria-label="Swipe to explore setups">
+    <div class="panel" role="group" aria-roledescription="slide" aria-label={labels[0]}><slot name="first" /></div>
+    <div class="panel" role="group" aria-roledescription="slide" aria-label={labels[1]}><slot name="second" /></div>
+  </div>
+  <div class="selectors">
+    {labels.map((label, index) => <button type="button" data-slide={index} aria-label={`Show ${label}`} aria-current={index === 0 ? "true" : "false"}></button>)}
+  </div>
+</showcase-carousel>
+
+<style>
+  .stage { display: flex; aspect-ratio: 1 / .88; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .panel { flex: 0 0 100%; min-width: 0; display: flex; align-items: center; justify-content: center; scroll-snap-align: start; overflow: hidden; }
+  .selectors { display: flex; justify-content: center; gap: .15rem; margin-top: .75rem; }
+  button { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; }
+  button::after { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; opacity: .3; }
+  button[aria-current="true"]::after { opacity: 1; }
+</style>
+
+<script>
+  class ShowcaseCarousel extends HTMLElement {
+    connectedCallback() {
+      const stage = this.querySelector<HTMLElement>(".stage")!;
+      const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>("[data-slide]"));
+      const sync = () => {
+        if (!stage.clientWidth) return;
+        const current = Math.round(stage.scrollLeft / stage.clientWidth);
+        buttons.forEach((button, index) => button.setAttribute("aria-current", String(index === current)));
+      };
+      buttons.forEach((button, index) => button.addEventListener("click", () => {
+        stage.scrollTo({ left: index * stage.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      }));
+      stage.addEventListener("scroll", sync, { passive: true });
+      sync();
+    }
+  }
+  if (!customElements.get("showcase-carousel")) customElements.define("showcase-carousel", ShowcaseCarousel);
+</script>

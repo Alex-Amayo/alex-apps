@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 390" fill="none">
+  <rect x="1" y="1" width="142" height="388" rx="5" fill="#202123" stroke="#111214" stroke-width="2"/>
+  <rect x="5" y="5" width="134" height="42" rx="3" fill="#303236" stroke="#62666b"/>
+  <path d="M72 47v273" stroke="#55595d"/>
+  <g stroke="#91959a" stroke-width="2" fill="#393d41">
+    <circle cx="36" cy="9" r="6"/><circle cx="108" cy="9" r="6"/>
+    <circle cx="36" cy="71" r="14"/><circle cx="108" cy="71" r="14"/>
+    <circle cx="36" cy="116" r="14"/><circle cx="108" cy="116" r="14"/>
+    <circle cx="36" cy="161" r="14"/><circle cx="108" cy="161" r="14"/>
+  </g>
+  <g stroke="#b2b5b9" stroke-width="2" stroke-linecap="round">
+    <path d="M36 59v8m72-8v8M36 104v8m72-8v8M36 149v8m72-8v8"/>
+    <path d="M36 191v111m72-111v111" stroke="#73777b" stroke-width="4"/>
+    <rect x="24" y="228" width="24" height="19" rx="3" fill="#4b4e52"/>
+    <rect x="96" y="228" width="24" height="19" rx="3" fill="#4b4e52"/>
+    <path d="M30 348h84" stroke="#888d92" stroke-width="4"/>
+    <rect x="60" y="339" width="24" height="18" rx="3" fill="#4b4e52"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#d1d3d5" text-anchor="middle">
+    <text x="36" y="31">INPUT 1</text><text x="108" y="31">INPUT 2</text>
+    <text x="36" y="318">CH 1</text><text x="108" y="318">CH 2</text>
+  </g>
+  <circle cx="126" cy="375" r="3" fill="#4f9b88"/>
+</svg>

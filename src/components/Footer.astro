@@ -2,15 +2,16 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-gutter bg-[#F5F5F6]">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-8">
-    <p class="text-xs text-zinc-500">© {year} alexamayo.com. All rights reserved.</p>
+<footer class="border-t border-white/15 bg-black text-white">
+  <div class="mx-auto flex max-w-6xl flex-col items-start gap-4 px-6 py-10 text-left sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-xs text-white">© {year} alexamayo.com. All rights reserved.</p>
     <div class="flex items-center gap-5">
+      <a href="mailto:alexjamayo@gmail.com" class="text-xs text-white transition-opacity hover:opacity-70">Get in touch</a>
       <a
         href="https://github.com/Alex-Amayo"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-xs text-zinc-500 hover:text-zinc-900 transition-colors"
+        class="text-xs text-white transition-opacity hover:opacity-70"
         aria-label="GitHub"
       >
         GitHub
@@ -19,7 +20,7 @@ const year = new Date().getFullYear();
         href="https://www.linkedin.com/in/alexander-a-9b257911b/"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-xs text-zinc-500 hover:text-zinc-900 transition-colors"
+        class="text-xs text-white transition-opacity hover:opacity-70"
         aria-label="LinkedIn"
       >
         LinkedIn

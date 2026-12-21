@@ -1,7 +1,10 @@
 ---
+import Stories from "../components/Stories.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import AuxDjSidekickSetup from "../components/AuxDjSidekickSetup.astro";
+import AuxDjWirelessSetup from "../components/AuxDjWirelessSetup.astro";
 import DeviceFrame from "../components/DeviceFrame.astro";
+import KeyLensWirelessSetup from "../components/KeyLensWirelessSetup.astro";
+import ShowcaseCarousel from "../components/ShowcaseCarousel.astro";
 import ProjectModal from "../components/ProjectModal.astro";
 import ScreenshotGallery from "../components/ScreenshotGallery.astro";
 import ProjectLinks from "../components/ProjectLinks.astro";
@@ -12,69 +15,87 @@ import { codeProjects } from "../data/codeProjects";
 import { shorts } from "../data/shorts";
 
 const professional = projects.filter(p => !p.owned);
-const email = "mailto:alexjamayo@gmail.com";
 ---
-<BaseLayout title="Home" description="Alex Amayo — Mobile developer working with React Native, Swift and TypeScript.">
+<BaseLayout title="Home" description="Alex Amayo — Mobile developer working with React Native, Swift, Kotlin, C++ and TypeScript.">
   <section class="bg-black px-5 pt-24 pb-14 text-center text-white">
     <div class="mx-auto mb-5 size-28 rounded-[22%] bg-linear-to-br from-blue-400 via-fuchsia-400 to-orange-400 p-0.5 sm:size-32">
       <img src="/headshot.png" alt="Alex Amayo" class="size-full rounded-[21%] object-cover object-top"/>
     </div>
     <h1 class="text-5xl font-semibold tracking-tight sm:text-7xl">Hi, I’m Alex.</h1>
-    <p class="mt-3 text-xl tracking-tight text-balance sm:text-3xl">I build apps for iOS, Android and the web.</p>
-    <p class="stack">React Native · Swift · TypeScript</p>
+    <p class="mt-3 text-xl tracking-tight text-balance sm:text-3xl">I build mobile apps.</p>
     <div class="actions">
       <a href="#work">View work</a>
-      <a href={email}>Get in touch</a>
     </div>
   </section>
 
   <div id="work" class="scroll-mt-11">
-    {highlights.map(({ slug, title, pitch, summary, stack, project, gallery }) => (
+    {highlights.map(({ slug, title, pricing, summary, stack, capabilities, project, gallery }) => (
       <section id={slug} class:list={["feature", slug]}>
-        <h2>{title}</h2>
-        <p class="mt-2 text-2xl tracking-tight sm:text-3xl">{pitch}</p>
-        <p class="mx-auto mt-4 max-w-lg text-balance opacity-85 sm:text-lg">{summary}</p>
-        <p class="stack">{stack}</p>
-        <div class="actions">
-          <a href={`/work/${slug}/`} aria-label={`Learn more about ${title}`}>Learn more</a>
-          <a href={project.appStore ?? project.web} data-ph-project={title} data-ph-link={project.appStore ? "app_store" : "web"}>
-            {project.appStore ? "App Store ↗" : "View app"}
-          </a>
+        <div class="showcase">
+          <div class="intro">
+            {project.logo && <img src={project.logo} alt="" width="72" height="72" class="mb-5 rounded-[22%]"/>}
+            <h2>{title}</h2>
+            <p class="mt-2 text-sm font-medium text-zinc-500">{pricing}</p>
+            <p class="mt-4 text-lg leading-relaxed tracking-tight">{summary}</p>
+            <div class="app-stack">
+              <p>{stack}</p>
+              <p>{capabilities}</p>
+            </div>
+          </div>
+          <div class="visual">
+            {slug === "aux-dj" ? (
+              <ShowcaseCarousel title={title} labels={["Single player", "Wireless device sync"]}>
+                <div slot="first" class="single-player"><DeviceFrame frame="ios-phone" src="/projects/aux-dj/player.webp" alt="Aux DJ Player on a single iPhone" /></div>
+                <div slot="second" class="w-full"><AuxDjWirelessSetup /></div>
+              </ShowcaseCarousel>
+            ) : (
+              <ShowcaseCarousel title={title} labels={["App previews", "Wireless MIDI"]}>
+                <div slot="first" class="phones">
+                  {[gallery.shots[1], gallery.shots[0], gallery.shots[2]].map(shot => (
+                    <div class="phone"><DeviceFrame frame={gallery.frame} src={shot.src} alt={shot.label}/></div>
+                  ))}
+                </div>
+                <div slot="second" class="w-full"><KeyLensWirelessSetup /></div>
+              </ShowcaseCarousel>
+            )}
+            <nav class="platforms" aria-label={`${title} platforms`}>
+              {project.appStore && <a href={project.appStore} data-ph-project={title} data-ph-link="app_store">iOS ↗</a>}
+              {project.playStore && <a href={project.playStore} data-ph-project={title} data-ph-link="play_store">Android beta ↗</a>}
+              <a href={project.web} data-ph-project={title} data-ph-link="web">{slug === "aux-dj" ? "View iPhone and iPad app ›" : "Web ↗"}</a>
+            </nav>
+          </div>
+          <div class="engineering">
+            <Stories slug={slug}/>
+            <a class="learn-more" href={`/work/${slug}/`} aria-label={`Learn more about ${title}`}>Learn more</a>
+          </div>
         </div>
-        {slug === "aux-dj" ? (
-          <div class="decks"><AuxDjSidekickSetup /></div>
-        ) : (
-        <div class="phones">
-          {[gallery.shots[1], gallery.shots[0], gallery.shots[2]].map(shot => (
-            <div class="phone"><DeviceFrame frame={gallery.frame} src={shot.src} alt={shot.label}/></div>
-          ))}
-        </div>
-        )}
       </section>
     ))}
   </div>
 
-  <section class="wrap">
-    <h2>Professional work.</h2>
-    <div class="mt-8 grid gap-4 md:grid-cols-2">
-      {professional.map(p => (
-        <article class="overflow-hidden rounded-3xl bg-zinc-50 px-5 pt-10 text-center">
-          <h3 class="text-4xl font-semibold tracking-tight">{p.title}</h3>
-          <p class="mt-2 font-medium text-zinc-600">Mobile Engineer</p>
-          <p class="mx-auto mt-3 max-w-xs text-balance">{p.title === "Citrine" ? "I helped launch the iOS app and built its analytics layer." : "I helped bring Total Card’s web platform to iOS and Android."}</p>
-          <button class="pill my-6" data-modal-open={p.title} data-ph-project={p.title} aria-label={`Learn more about ${p.title}`}>Learn more</button>
-          <div class="flex h-64 justify-center">
-            {p.screenshotSets && <DeviceFrame class="w-52 self-start" frame="ios-phone" src={p.screenshotSets[0].shots[1].src} alt="Citrine home screen"/>}
-            {p.image && <img src={p.image} alt={p.title} loading="lazy" class="object-contain"/>}
-          </div>
-          <ProjectModal {...p} id={p.title} longDescription={p.longDescription ?? p.description}>
-            {p.screenshotSets?.map(set => <ScreenshotGallery class="mt-6 w-full" title={p.title} frame={set.frame} screenshots={set.shots}/>)}
-          </ProjectModal>
-        </article>
-      ))}
+  <section class="professional-work">
+    <div class="wrap">
+      <h2 class="work-heading">Industry experience. <span>Mobile products I’ve built and shipped.</span></h2>
+      <div class="work-list">
+        {professional.map(p => (
+          <article class="work-entry">
+            <div class="work-copy">
+              <h3 class="text-3xl font-semibold tracking-tight sm:text-4xl">{p.title}</h3>
+              <p class="mt-2 font-medium text-zinc-600">{p.title === "Citrine" ? "Senior Mobile Engineer" : "Mobile Engineer"}</p>
+              <p class="mt-5 leading-relaxed text-zinc-700">{p.description}</p>
+              <button class="learn-more" data-modal-open={p.title} data-ph-project={p.title} aria-label={`Learn more about ${p.title}`}>Learn more</button>
+            </div>
+            <div class="work-visual">
+              {p.screenshotSets?.map(set => <ScreenshotGallery title={p.title} frame={set.frame} screenshots={set.shots}/>)}
+              {p.image && <img src={p.image} alt={`${p.title} mobile app`} loading="lazy" class="work-image"/>}
+            </div>
+            <ProjectModal {...p} id={p.title} longDescription={p.longDescription ?? p.description}/>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
-  <section class="bg-zinc-50">
+  <section class="bg-white">
     <div class="wrap">
       <h2>Developer tools.</h2>
       {codeProjects.map(p => (
@@ -107,30 +128,52 @@ const email = "mailto:alexjamayo@gmail.com";
         }
       });
     </script>
-  <section class="wrap text-center">
-    <h2>Let’s build something.</h2>
-    <a class="pill mt-6" href={email}>Get in touch</a>
-  </section>
 </BaseLayout>
 
 <style>
   .wrap { max-width: 72rem; margin: auto; padding: clamp(3rem,6vw,5rem) 1.5rem; }
   h2 { font-size: clamp(2rem,4vw,3rem); letter-spacing: -.04em; line-height: 1.08; font-weight: 600; }
-  .feature { padding: 4rem 1.25rem 0; text-align: center; overflow: hidden; scroll-margin-top: 44px; }
-  .feature h2 { font-size: clamp(2.6rem,5vw,4rem); }
-  .aux-dj { background: radial-gradient(ellipse at bottom,#133939,transparent 57%),#111113; color: white; }
-  .key-lens { background: #f5f5f7; }
+  .feature { scroll-margin-top:44px; --link:#0066cc; }
+  .showcase { margin:auto; max-width:72rem; padding:clamp(2.5rem,5vw,4rem) 1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1rem 6%; align-items:center; }
+  .feature + .feature { border-top:1px solid #e8e8ed; }
+  .intro,.engineering,.visual { min-width:0; }
+  .intro { align-self:end; }
+  .engineering { align-self:start; }
+  .visual { grid-area:1 / 1 / 3 / 2; overflow:clip; }
+  .feature h2 { font-size:clamp(2.6rem,4vw,3.6rem); }
+  .aux-dj,.key-lens { background:white; }
+  .platforms { display:flex; justify-content:center; gap:1.25rem; flex-wrap:wrap; margin-top:.75rem; }
+  .platforms a { color:var(--link); display:inline-block; padding:.6rem 0; font-weight:500; }
+  .learn-more { display:inline-block; margin-top:1.25rem; padding:.55rem 1rem; border:1px solid currentColor; border-radius:2rem; color:var(--link,#0066cc); font-size:.9rem; font-weight:500; cursor:pointer; }
+  .learn-more:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
+  .platforms a:hover { text-decoration:underline; }
+  .professional-work { background:#f5f5f7; }
+  .work-heading { font-size:clamp(1.65rem,3vw,2.25rem); line-height:1.2; }
+  .work-heading span { color:#6e6e73; }
+  .work-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+  .work-entry { display:flex; flex-direction:column; gap:1.5rem; padding:1.75rem 0 1.25rem; border-radius:1.5rem; background:white; overflow:hidden; }
+  .work-copy { padding:0 1.75rem; }
+  .work-copy p { max-width:26rem; }
+  .work-visual { min-width:0; margin-top:auto; }
+  .work-visual :global(.slide) { width:7.5rem; flex-basis:7.5rem; }
+  .work-visual :global(.slide p) { min-height:2.5rem; font-size:.75rem; }
+  .work-visual :global(.controls) { margin-top:.5rem; }
+  .work-image { display:block; width:100%; height:19rem; object-fit:contain; padding:0 1.75rem; }
+  @media(max-width:850px) {
+    .showcase { grid-template-columns:1fr; max-width:36rem; gap:1.5rem; }
+    .visual { grid-area:auto; }
+    .platforms { gap:.85rem; font-size:.93rem; }
+    .work-list { grid-template-columns:minmax(0,1fr); }
+    .work-copy { padding:0 1.5rem; }
+  }
   .stack { margin-top: 1rem; font-size: clamp(.85rem,2vw,1rem); opacity: .73; word-spacing: .1em; }
+  .app-stack { display:grid; gap:.4rem; margin-top:1rem; color:#6e6e73; font-size:clamp(.85rem,2vw,1rem); line-height:1.5; }
   .actions { display: flex; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
   .pill, .actions a { display: inline-block; cursor: pointer; background: #0071e3; border: 1px solid transparent; color: white; padding: .68rem 1.25rem; border-radius: 2rem; font-size: .95rem; }
-  .actions a + a { color: #51adff; background: transparent; border-color: currentColor; }
-  .key-lens .actions a + a { color: #0066cc; }
   .pill:hover, .actions a:hover { background: #0065cc; color: white; border-color: transparent; }
-  .phones { display: flex; justify-content: center; max-width: 620px; margin: 3rem auto 0; }
-  .phone { width: 45%; flex: none; filter: drop-shadow(0 14px 18px #0003); }
-  .decks { width: min(124vw, 1040px); margin: 1rem 50% 3rem; transform: translateX(-50%); }
-  .decks :global(figcaption) { display: none; }
-  .decks :global(.setup-phone img:last-child) { rotate: 180deg; }
+  .phones { display:flex; justify-content:center; width:100%; padding-bottom:14%; }
+  .single-player { width: 39%; filter:drop-shadow(0 12px 12px #0004); }
+  .phone { width:34%; flex:none; filter:drop-shadow(0 12px 12px #0002); }
   .key-lens .phone:first-child { transform: translate(25%,12%) rotate(-9deg); }
   .key-lens .phone:nth-child(2) { z-index: 1; }
   .key-lens .phone:last-child { transform: translate(-25%,12%) rotate(9deg); }

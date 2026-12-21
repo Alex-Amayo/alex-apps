@@ -1,0 +1,67 @@
+---
+const capabilities = [
+  { title: "Music Analysis", description: "Detect BPM, musical key, and beat grids with on-device audio analysis." },
+  { title: "Realistic Platter", description: "Scratch, nudge, and navigate your tracks with a responsive jog wheel, adjustable sensitivity, and customizable vinyl braking." },
+  { title: "Beat Sync", description: "Synchronize tempo and beat timing between two devices through Ableton Link or Apple peer-to-peer Wi-Fi. Audio stays on each device." },
+  { title: "Hot Cues", description: "Save up to three hot cues per track and instantly jump to your favorite moments." },
+  { title: "Loops", description: "Set manual loop points or trigger automatic beat loops. Halve and double loops on the fly." },
+  { title: "Tempo & Key Lock", description: "Adjust playback speed with multiple tempo ranges while preserving the original musical key." },
+  { title: "Interactive Waveforms", description: "Follow your tracks with detailed, color-coded waveforms and beat markers." },
+  { title: "Designed for Your Setup", description: "Customize player colors, switch between light and dark modes, and rotate the interface upside down for convenient cable placement alongside your mixer." },
+];
+
+const features = [
+  {
+    device: "iPhone",
+    width: 720,
+    height: 1566,
+    cards: [
+      ["iphone-01", "Pro DJ Player — club-style jog wheel, waveform and tempo controls."],
+      ["iphone-02", "Beat Sync — link two iPhones and connect an external mixer."],
+      ["iphone-03", "Music Analysis — automatically detect BPM, key and beat grids."],
+      ["iphone-04", "Hot Cues — save and trigger three cue points."],
+      ["iphone-05", "Loops — set loop points and choose a beat length."],
+    ],
+  },
+  {
+    device: "iPad",
+    width: 900,
+    height: 1200,
+    cards: [
+      ["ipad-01", "Pro DJ Player — scratch, nudge and fine-tune your tempo."],
+      ["ipad-02", "Hot Cues — jump to three saved points in each track."],
+      ["ipad-03", "Loops — set loop points or choose a beat length."],
+      ["ipad-04", "Music Analysis — find the tempo, key and beat grid on device."],
+    ],
+  },
+];
+---
+
+<section id="features" aria-labelledby="features-title" class="border-t border-neutral-200 bg-neutral-50">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
+    <h2 id="features-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">Features</h2>
+    <div class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+      {capabilities.map(({ title, description }) => (
+        <div>
+          <h3 class="text-lg font-semibold tracking-tight">{title}</h3>
+          <p class="mt-2 leading-relaxed text-neutral-700">{description}</p>
+        </div>
+      ))}
+    </div>
+    {features.map(({ device, width, height, cards }) => (
+      <section class="mt-8 sm:mt-10" aria-label={`${device} features`}>
+        <h3 class="mb-4 text-xl font-semibold tracking-tight">{device}</h3>
+        <div class:list={["grid grid-cols-2 gap-3 sm:gap-4", device === "iPhone" ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-4"]}>
+          {cards.map(([image, alt]) => (
+            <img src={`/projects/aux-dj/features/${image}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" class="h-auto w-full rounded-xl" />
+          ))}
+        </div>
+      </section>
+    ))}
+    <section aria-labelledby="setup-title" class="mt-12 max-w-3xl border-t border-neutral-200 pt-8">
+      <h3 id="setup-title" class="text-xl font-semibold tracking-tight">What you need</h3>
+      <p class="mt-3 leading-relaxed text-neutral-700">Aux DJ is a standalone DJ player for your own audio imported from Files and external DJ equipment. An external mixer is required for traditional two-player mixing, EQ, and headphone monitoring.</p>
+      <p class="mt-3 leading-relaxed text-neutral-700">Aux DJ does not include, generate, stream, or provide music. Users must supply their own audio files.</p>
+    </section>
+  </div>
+</section>

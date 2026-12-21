@@ -50,29 +50,29 @@ export interface Project {
   figma?: string;
 }
 
-export const auxDjCopy = [
-  "A professional club-style DJ Player in your pocket. Analyze BPM and key, trigger hot cues, create loops, and link two iPhones for a traditional DJ setup.",
-  "Link two iPhones connect an external mixer to build a traditional DJ setup.",
-  "Build your music library, prepare your tracks, and perform with familiar controls designed for professional DJs.",
-];
-
 export const projects: Project[] = [
   {
     title: "Aux DJ Player",
     owned: true,
-    description: auxDjCopy.join("\n\n"),
+    description:
+      "I built a native club-style DJ player for iPhone and iPad with SwiftUI and SwiftData. It imports audio from Files and features a custom real-time audio engine for scratching, tempo adjustment, key lock, and beat-synchronized playback.\n\nI integrated Essentia for on-device music analysis and implemented device sync using Ableton Link and Apple peer-to-peer Wi-Fi. Devices share tempo and beat timing while playing their own audio locally.",
+    logo: "/projects/aux-dj/logo.png",
     screenshotSets: [
       {
         name: "iPhone",
         frame: "ios-phone",
         shots: [
-          { src: "/projects/aux-dj/standard.webp", label: "Standard" },
+          { src: "/projects/aux-dj/player.webp", label: "Pro DJ Player" },
+          { src: "/projects/aux-dj/analysis.webp", label: "Music Analysis" },
+          { src: "/projects/aux-dj/hot-cues.webp", label: "Hot Cues" },
+          { src: "/projects/aux-dj/loops.webp", label: "Loops" },
           { src: "/projects/aux-dj/ep-136.webp", label: "EP-136" },
         ],
       },
     ],
     bg: "#FFFFFF",
     tags: [],
+    appStore: "https://apps.apple.com/us/app/aux-dj-player/id6847420284",
     web: "/aux-dj/",
   },
   {
@@ -83,7 +83,7 @@ export const projects: Project[] = [
       "Play scales and chords effortlessly. Sequence chords, melody and bass MIDI tracks. Connect to hardware synths and instruments in your DAW over USB or Bluetooth.\n\nA C++ module owns musical timing while JavaScript sends edits and reads published state. Native Swift and Kotlin modules send MIDI to external devices on iOS and Android.",
     longDescription:
       "Compose your next song. Record or sequence chords, melody and bass sections. Find your starting point with common chord progressions from multiple genres, then use arpeggios and strum to shape how your chords play.\n\nConnect to the rest of your setup. Use Key Lens as a MIDI controller over USB or Bluetooth on iOS and Android to play hardware synths or instruments in your DAW. The web version runs in your browser with piano sound.\n\nLearn to play your chords on piano with easy-to-read charts.",
-    logo: "/projects/keylens/logo.png",
+    logo: "/projects/keylens/app-icon.png",
     screenshotSets: [
       {
         name: "Mobile",
@@ -110,17 +110,17 @@ export const projects: Project[] = [
     description:
       "A credit card app for Citrine members with onboarding, spend tracking, statements, rewards, and push notifications.",
     longDescription:
-      "I joined Citrine, a startup in New York, as a mobile engineer, helping launch their iOS app and giving members access to their credit accounts on mobile.\n\nStartups move fast. Every decision had to earn its place, and the work was finding the highest-leverage opportunities to improve the product.\n\nI built the analytics layer and spent real time in it, watching where people hesitated, where they dropped, and what they did instead of what we assumed they'd do. I brought those insights to product and marketing, working together to identify opportunities, prioritize optimizations, and measure their impact.",
+      "I joined Citrine, a startup in New York, as a senior mobile engineer. I built and launched its iOS app, giving members access to their credit accounts on mobile.\n\nStartups move fast. Every decision had to earn its place, and the work was finding the highest-leverage opportunities to improve the product.\n\nI built the analytics layer and spent real time in it, watching where people hesitated, where they dropped, and what they did instead of what we assumed they'd do. I brought those insights to product and marketing, working together to identify opportunities, prioritize optimizations, and measure their impact.",
     screenshotSets: [
       {
         name: "Mobile",
         frame: "ios-phone",
         shots: [
-          { src: "/projects/citrine/screenshots/01-welcome.webp", label: "Welcome" },
-          { src: "/projects/citrine/screenshots/02-home.webp", label: "Home" },
           { src: "/projects/citrine/screenshots/03-card-page.webp", label: "Card Page" },
-          { src: "/projects/citrine/screenshots/04-community-and-messages.webp", label: "Community and Messages" },
+          { src: "/projects/citrine/screenshots/01-welcome.webp", label: "Welcome" },
           { src: "/projects/citrine/screenshots/05-benefits.webp", label: "Benefits" },
+          { src: "/projects/citrine/screenshots/02-home.webp", label: "Home" },
+          { src: "/projects/citrine/screenshots/04-community-and-messages.webp", label: "Community and Messages" },
           { src: "/projects/citrine/screenshots/06-hotel-and-restaurant-benefits.webp", label: "Hotel and Restaurant Benefits" },
           { src: "/projects/citrine/screenshots/07-browse-hotels-and-restaurants.webp", label: "Browse Hotels and Restaurants" },
           { src: "/projects/citrine/screenshots/08-hotel-booking.webp", label: "Hotel Booking" },

@@ -9,10 +9,9 @@ const decks = [
 
 <figure class="w-full text-center">
   <div class="setup-diagram">
-    <svg viewBox="0 0 960 510" class="absolute inset-0 h-full w-full" aria-hidden="true" fill="none" stroke="#eb4f24" stroke-width="4" stroke-linecap="round">
-      <path d="M216 82V62q0-10 10-10h224q10 0 10 10v44" />
-      <path d="M744 82V62q0-10-10-10H484q-10 0-10 10v44" />
-      <path d="M460 104v-9m14 9v-9" stroke="#252525" stroke-width="7" />
+    <svg viewBox="0 0 960 560" class="absolute inset-0 h-full w-full" aria-hidden="true" fill="none" stroke-width="4" stroke-linecap="round">
+      <path d="M216 82V62q0-10 10-10h208q10 0 10 10v49" stroke="#d66a3d" />
+      <path d="M744 82V62q0-10-10-10H526q-10 0-10 10v49" stroke="#278f7b" />
       {decks.map(({ portX }) => (
         <g transform={`translate(${portX} 82)`} stroke-width="1.5">
           <rect x="-4.5" y="-4" width="9" height="9" rx="2" fill="#252525" stroke="none" />
@@ -21,16 +20,17 @@ const decks = [
           <rect x="-6" y="24" width="12" height="9" rx="2" fill="#e4e4e7" stroke="#52525b" />
         </g>
       ))}
+      <path d="M216 486v22q0 8 8 8h512q8 0 8-8v-22" stroke="#1769a9" stroke-width="3" stroke-dasharray="8 8" />
+      <text x="480" y="544" fill="#1769a9" font-size="18" font-weight="600" text-anchor="middle">Apple peer-to-peer Wi-Fi / Ableton Link · Beat timing</text>
     </svg>
     {decks.map((deck) => (
       <DeviceFrame frame="ios-phone" src={deck.src} alt={`Flipped iPhone on the ${deck.name} running Aux DJ Player.`} class="setup-phone" />
     ))}
-    {/* Mixer illustration from the Teenage Engineering EP–136 guide. */}
-    <img class="setup-mixer" src="/projects/aux-dj/sidekick.svg" alt="Teenage Engineering K.O.–sidekick EP–136 stereo mixer." width="222" height="601" loading="lazy" />
+    <img class="setup-mixer" src="/projects/aux-dj/mixer.svg" alt="Slim black two-channel DJ mixer with separate audio inputs for each phone." width="144" height="390" loading="lazy" />
   </div>
   <figcaption class="grid grid-cols-[1fr_auto_1fr] items-start text-xs font-medium text-neutral-700 sm:text-sm">
     <span>Phone 1 · Input 1</span>
-    <span>K.O.–sidekick</span>
+    <span>External mixer</span>
     <span>Phone 2 · Input 2</span>
   </figcaption>
 </figure>
@@ -38,12 +38,12 @@ const decks = [
 <style>
   .setup-diagram {
     position: relative;
-    aspect-ratio: 960 / 510;
+    aspect-ratio: 960 / 560;
   }
 
   .setup-diagram :global(.setup-phone) {
     position: absolute;
-    top: 22%;
+    top: 20%;
     width: 19%;
     translate: -50% 0;
   }
@@ -56,13 +56,13 @@ const decks = [
     left: 77.5%;
   }
 
-  .setup-diagram :global(.setup-phone img:first-child) {
+  .setup-diagram :global(.setup-phone img) {
     rotate: 180deg;
   }
 
   .setup-mixer {
     position: absolute;
-    top: 20%;
+    top: 18.2%;
     left: 42.5%;
     width: 15%;
     height: auto;

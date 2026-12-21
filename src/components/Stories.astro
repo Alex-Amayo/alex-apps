@@ -1,0 +1,116 @@
+---
+import type { MarkdownInstance } from "astro";
+interface Story {
+  topic: string;
+  featured?: number;
+  steps: string[];
+  branches: string[];
+}
+interface Props { slug: string; projectPage?: boolean }
+// Flip to true once the write-ups are ready to publish.
+const published = false;
+const { slug, projectPage = false } = Astro.props;
+const files = import.meta.glob<MarkdownInstance<Story>>("../stories/*/*.md", { eager: true });
+const stories = Object.entries(files)
+  .filter(([path]) => path.includes(`/${slug}/`))
+  .map(([path, { Content, frontmatter }]) => ({
+    id: path.split("/").pop()!.replace(".md",""), Content, ...frontmatter,
+  }));
+stories.sort((a,b) => (a.featured ?? Infinity) - (b.featured ?? Infinity));
+const visible = stories.filter(story => story.featured);
+---
+<section class="stories" id={`${slug}-stories`} aria-label="Under the hood">
+  <nav aria-label="Explore technical details">
+    {visible.map(({topic,id}) => <a href={`#${id}`} aria-haspopup="dialog" aria-controls={id}>{topic}<span aria-hidden="true">›</span></a>)}
+  </nav>
+  {visible.map(({id,topic,steps,branches,Content}) => (
+    <dialog id={id} data-story aria-labelledby={`${id}-title`}>
+      <form method="dialog">
+        <button class="close" type="submit" aria-label="Close story" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </form>
+      <article>
+        <div class="copy">
+          <h3 id={`${id}-title`}>{topic}</h3>
+          {published ? <Content/> : <p class="soon">Coming soon.</p>}
+          {!projectPage && <a href={`/work/${slug}/`}>Explore the project ›</a>}
+        </div>
+        {published && <figure aria-label="Implementation diagram">
+          {steps.map(step => <div class="step">{step}</div>)}
+          <div class="fork">
+            {branches.map(branch => {
+              const [condition,result] = branch.split(" | ");
+              return <div><small>{condition}</small>{result}</div>
+            })}
+          </div>
+        </figure>}
+      </article>
+    </dialog>
+  ))}
+</section>
+<style>
+  .stories { max-width:48rem; margin:auto; }
+  nav { display:grid; text-align:left; }
+  nav a { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid color-mix(in srgb,currentColor 16%, transparent); padding:.85rem 0; line-height:1.35; font-weight:500; letter-spacing:-.015em; }
+  nav a:hover { color:var(--link,#0066cc); }
+  span { color:var(--link,#0066cc); font-size:1.5rem; line-height:1; }
+  :global(html:has(dialog[data-story][open])) { overflow:hidden; }
+  dialog { margin:auto; width:min(64rem,calc(100% - 2rem)); max-height:90dvh; border-radius:2rem; background:white; color:#1d1d1f; text-align:left; overflow:hidden; }
+  dialog::backdrop { background:#0009; backdrop-filter:blur(5px); }
+  dialog[open] { display:flex; flex-direction:column; }
+  form { display:flex; flex:none; justify-content:flex-end; padding:.75rem .875rem .5rem; }
+  article { display:grid; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:.5rem clamp(1.25rem,4vw,3.5rem) 3rem; gap:2rem; align-items:center; grid-template-columns:1fr 1fr; }
+  .close { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; cursor:pointer; color:#424245; background:#eeeef0; }
+  .close:hover { background:#e2e2e6; color:#111; }
+  .close:focus-visible { outline:2px solid #0071e3; outline-offset:2px; }
+  h3 { font-size:clamp(1.6rem,3vw,2.25rem); font-weight:600; line-height:1.1; letter-spacing:-.035em; text-wrap:balance; }
+  .copy :global(p) { margin:1rem 0; color:#515154; line-height:1.55; }
+  .copy a { color:#0066cc; }
+  article:not(:has(figure)) { grid-template-columns:1fr; }
+  figure { text-align:center; font-size:.94rem; font-weight:550; line-height:1.35; }
+  .step,.fork div { background:#f5f5f7; padding:1rem .7rem; border-radius:1rem; }
+  .step { width:82%; margin:auto; max-width:19rem; }
+  .step + .step { margin-top:2rem; position:relative; background:#e6f1ff; color:#004e9f; }
+  .step + .step::before { content:""; }
+  .step + .step::before { position:absolute; bottom:100%; height:2rem; left:50%; border-left:2px solid #93b7dc; }
+  .fork { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; position:relative; padding-top:2.5rem; }
+  .fork::before,.fork::after { content:""; position:absolute; height:1.25rem; top:0; left:50%; border-left:2px solid #93b7dc; }
+  .fork::after { top:1.25rem; left:24%; right:24%; border:2px solid #93b7dc; border-bottom:0; border-radius:10px 10px 0 0; }
+  small { display:block; color:#515154; margin-bottom:.35rem; font-weight:400; }
+  @media(max-width:760px) {
+    article { grid-template-columns:1fr; padding:.5rem 1.25rem 2rem; }
+    figure { font-size:.85rem; }
+  }
+</style>
+
+<script>
+  const dialogs = document.querySelectorAll<HTMLDialogElement>("dialog[data-story]");
+
+  function syncStory() {
+    const id = location.hash.slice(1);
+    for (const dialog of dialogs) {
+      if (dialog.id !== id) {
+        if (dialog.open) dialog.close();
+      } else if (!dialog.open) {
+        dialog.showModal();
+        dialog.querySelector("article")!.scrollTop = 0;
+      }
+    }
+  }
+
+  for (const dialog of dialogs) {
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      if (!dialog.open && location.hash === "#" + dialog.id) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+    });
+  }
+  window.addEventListener("hashchange", syncStory);
+  syncStory();
+</script>
