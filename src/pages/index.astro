@@ -29,18 +29,17 @@ const professional = projects.filter(p => !p.owned);
   </section>
 
   <div id="work" class="scroll-mt-11">
-    {highlights.map(({ slug, title, pricing, summary, stack, capabilities, project, gallery }) => (
+    {highlights.map(({ slug, title, summary, stack, capabilities, project, gallery }) => (
       <section id={slug} class:list={["feature", slug]}>
         <div class="showcase">
           <div class="intro">
             {project.logo && <img src={project.logo} alt="" width="72" height="72" class="mb-5 rounded-[22%]"/>}
             <h2>{title}</h2>
-            <p class="mt-2 text-sm font-medium text-zinc-500">{pricing}</p>
-            <p class="mt-4 text-lg leading-relaxed tracking-tight">{summary}</p>
             <div class="app-stack">
               <p>{stack}</p>
-              <p>{capabilities}</p>
+              {capabilities && <p>{capabilities}</p>}
             </div>
+            <p class="mt-4 text-lg leading-relaxed tracking-tight">{summary}</p>
           </div>
           <div class="visual">
             {slug === "aux-dj" ? (
@@ -75,7 +74,7 @@ const professional = projects.filter(p => !p.owned);
 
   <section class="professional-work">
     <div class="wrap">
-      <h2 class="work-heading">Industry experience. <span>Mobile products I’ve built and shipped.</span></h2>
+      <h2 class="work-heading">Work experience</h2>
       <div class="work-list">
         {professional.map(p => (
           <article class="work-entry">

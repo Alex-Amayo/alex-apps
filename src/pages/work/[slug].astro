@@ -18,7 +18,7 @@ const { title, slug, headline, stack, capabilities, pricing, gallery, project, s
       <p class="mt-2 text-sm font-medium text-zinc-500">{pricing}</p>
       <p class="mt-4 text-2xl tracking-tight text-balance sm:text-3xl">{headline}</p>
       <p class="mt-4 text-zinc-600">{stack}</p>
-      <p class="mt-1 text-zinc-600">{capabilities}</p>
+      {capabilities && <p class="mt-1 text-zinc-600">{capabilities}</p>}
       <ProjectLinks {...project} class="mt-6 flex flex-wrap justify-center gap-2" />
     </header>
     <section class="mb-10 rounded-3xl bg-zinc-50 px-6 py-8 sm:px-10 sm:py-10">
